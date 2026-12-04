@@ -1,3 +1,50 @@
+# cartone — RETIRED
+
+**Retired 2026-12-03** by Owner ruling (retire + transplant, ruled
+2026-12-03 19:55 PT; landing route ruled 2026-12-03 20:27 PT).
+This repository is archived and read-only. It is kept for history;
+do not build on it.
+
+## What it was
+
+Cartone was the estate's generation broker MCP: a job queue and
+per-job cost ledger over image, video, and TTS generation routes,
+with per-route lane-eligibility gating (`decide()`). Its invocation
+role was superseded by the torogao/lumen-owned workflow ruling of
+2026-11-29 and the estate self-sufficiency doctrine: generation now
+runs engine-direct.
+
+## Where the mechanism lives now
+
+Cartone's one load-bearing control — the per-route lane-eligibility
+gate (`decide()`) — was transplanted, not lost. It now lives as the
+**`lane-gate`** crate implementing the `lane-eligibility/1` spec,
+bundled byte-identically by both engines, each keeping its own
+route table:
+
+- **torogao** (NTRanch/torogao) main `d4ac89a57501c826564b1a78f5a292ca10533788`
+  — wired into `torogao-gen-broker`.
+- **lumen** (qompassai/lumen) main `fd872171cbcd4414ad0afbc8cc471559567848d0`
+  — wired into the generation lane.
+
+Parity against cartone's own `decide()` was proven on a 15-case
+abstract battery (verdict + denial code + full reason string,
+15/15 match) before the transplant landed. The cross-engine job
+queue and cost ledger were **not** transplanted: a census found no
+live consumer (the ledger was last written 2026-11-18 by cartone's
+own smoke rung).
+
+Full record: the estate's cartone retirement record of 2026-12-03.
+
+## Outstanding Owner follow-ons (not performed)
+
+- crates.io yank of `cartone` 0.1.0.
+- MCP Registry withdrawal of `ai.qompass/cartone`.
+
+---
+
+## Original README (as of retirement)
+
 # cartone
 
 mcp-name: ai.qompass/cartone
